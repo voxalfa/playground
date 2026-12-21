@@ -1,14 +1,14 @@
 import { TriangleAlert } from "lucide-react";
-import type { PreviewError } from "../editor/diagnostics";
+import type { PreviewDiagnostic } from "../editor/diagnostics";
 
 interface PreviewErrorViewProps {
   title: string;
-  errors: PreviewError[];
+  errors: PreviewDiagnostic[];
 }
 
 function PreviewErrorView({ title, errors }: PreviewErrorViewProps) {
   return (
-    <div className="h-full overflow-y-auto">
+    <div className="no-scrollbar h-full overflow-y-auto">
       <div className="flex min-h-full flex-col items-center justify-center gap-4 px-6 py-8">
         <TriangleAlert className="h-6 w-6 shrink-0 text-accent" />
 

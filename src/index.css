@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
 /*
- * Colors are derived from "Rust" and "Ayu" theme from mdBook
+ * Light colors mirror the desktop app theme.
  */
 @theme {
-  --color-background: #e1e1db;
-  --color-surface: #d8d8d2;
-  --color-border: #c1c1bb;
-  --color-foreground: #262625;
-  --color-muted: #6e6b5e;
+  --color-background: #fbfbfa;
+  --color-surface: #f4f4f2;
+  --color-border: #e4e4e1;
+  --color-foreground: #1d1d1b;
+  --color-muted: #74746f;
   --color-accent: #8c391f;
 }
 
@@ -46,4 +46,12 @@
 /* swap gutter and line number */
 .editor-host .cm-gutters-before .cm-gutter-lint {
   order: -1;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

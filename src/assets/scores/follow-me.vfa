@@ -1,18 +1,7 @@
-;; @version 0.1.0-alpha.3
-
-;          Welcome to the Voxalfa Playground
-;          ---------------------------------
+;                Welcome to the Voxalfa Playground
+;                ---------------------------------
 ;
-;  Docs    https://voxalfa.github.io/documentation/
-;
-;  Shortcuts
-;    - Shift+Alt+F   Format file
-;    - Ctrl+F        Find and replace
-;    - Ctrl+S        Download file
-;
-;  Use the button on the navbar to toggle the preview
-;
-;  NOTE: Custom fonts and PDF export are not supported in the playground
+; Documentation: https://voxalfa.github.io/documentation/
 
 [#] title="Follow me"
 [#] author="Daniel Batchellor"
@@ -21,11 +10,12 @@
 [#] language="en"
 [#] tags={"example","practice"}
 
-[$] key={G} | time={4,4} | tempo={adagio} | voices={S,A}
+[$] key={G} | time={4,4} | tempo={70} | voices={S,A}
 
-;; @title-text margin-bottom={20}
-;; @note-text font-size={16}
-;; @lyrics-text font-size={14} | color="#333333"
+;; @system pulse-padding={10}
+;; @header margin-bottom={20}
+;; @style name="note-text" | font-size={16}
+;; @style name="lyrics-text" | font-size={14} | color="#333333"
 
 ---
 

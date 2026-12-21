@@ -1,17 +1,12 @@
 import {
   LSPClient,
-  findReferencesKeymap,
-  formatKeymap,
   hoverTooltips,
-  jumpToDefinitionKeymap,
-  renameKeymap,
   serverCompletionSource,
   serverDiagnostics,
   signatureHelp,
   type Transport,
 } from "@codemirror/lsp-client";
 import { EditorState } from "@codemirror/state";
-import { keymap } from "@codemirror/view";
 import LspWorker from "../workers/lsp?worker";
 import { captureDiagnostics } from "./diagnostics";
 
@@ -83,12 +78,6 @@ function createLspClient(): LSPClient {
     extensions: [
       hoverTooltips(),
       signatureHelp(),
-      keymap.of([
-        ...formatKeymap,
-        ...renameKeymap,
-        ...jumpToDefinitionKeymap,
-        ...findReferencesKeymap,
-      ]),
       EditorState.languageData.of(() => [
         { autocomplete: serverCompletionSource },
       ]),

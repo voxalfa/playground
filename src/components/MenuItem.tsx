@@ -23,7 +23,7 @@ function MenuItem({
     </>
   );
   const classes =
-    "flex cursor-default items-center gap-2 whitespace-nowrap px-3 py-2.5 text-xs text-foreground outline-none data-[disabled]:opacity-40 data-[highlighted]:bg-background";
+    "flex cursor-default items-center gap-2 whitespace-nowrap px-3 py-2.5 text-xs text-foreground outline-none data-[disabled]:opacity-40 data-[highlighted]:bg-surface";
 
   if (href) {
     return (

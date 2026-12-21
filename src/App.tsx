@@ -1,14 +1,20 @@
 import { useEffect, useRef, useState } from "react";
 import { formatDocument } from "@codemirror/lsp-client";
 import type { EditorView } from "@codemirror/view";
-import init from "voxalfa-lib";
+import init, { createMIDI, renderSVG } from "voxalfa-lib";
 import defaultText from "./assets/scores/follow-me.vfa?raw";
 import { Navbar } from "./components/Navbar";
 import Preview from "./components/Preview";
+import { StatusBar } from "./components/StatusBar";
 import { useTheme } from "./context/theme";
 import { CodeEditor } from "./editor/CodeEditor";
+import type { CursorPosition } from "./editor/cursor";
 import type { PreviewDiagnostics } from "./editor/diagnostics";
 import { useMediaQuery } from "./hooks/useMediaQuery";
+
+function sanitizeSvg(svg: string): string {
+  return svg.replace("svg {", ".svg-preview svg {");
+}
 
 function App() {
   const { mode } = useTheme();
@@ -17,16 +23,59 @@ function App() {
   const [editorText, setEditorText] = useState(defaultText);
   const [diagnostics, setDiagnostics] = useState<PreviewDiagnostics>({
     errors: [],
+    warnings: [],
     ready: false,
   });
+  const [cursor, setCursor] = useState<CursorPosition>({ line: 1, column: 1 });
   const [showPreview, setShowPreview] = useState(!isMobile);
   const [wasmLoaded, setWasmLoaded] = useState(false);
+  const [svgPages, setSvgPages] = useState<string[] | null>(null);
+  const [midi, setMidi] = useState<Uint8Array | null>(null);
+  const [currentPage, setCurrentPage] = useState(0);
 
   useEffect(() => {
     init()
       .then(() => setWasmLoaded(true))
       .catch((error) => console.error("Failed to load WASM module", error));
   }, []);
+
+  useEffect(() => {
+    if (!wasmLoaded || !diagnostics.ready || diagnostics.errors.length) {
+      return;
+    }
+
+    let cancelled = false;
+
+    const timeout = window.setTimeout(async () => {
+      try {
+        const [pages, nextMidi] = await Promise.all([
+          renderSVG(editorText),
+          createMIDI(editorText),
+        ]);
+
+        if (cancelled) {
+          return;
+        }
+
+        setSvgPages(pages.map(sanitizeSvg));
+        setMidi(nextMidi);
+      } catch (_error) {
+        // Delegate error reporting to LSP
+        if (!cancelled) {
+          setSvgPages([]);
+          setMidi(null);
+        }
+      }
+    }, 200);
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timeout);
+    };
+  }, [editorText, wasmLoaded, diagnostics.ready, diagnostics.errors.length]);
+
+  const pageCount = svgPages?.length ?? 0;
+  const page = Math.min(currentPage, Math.max(pageCount - 1, 0));
 
   const formatDocumentHandler = () => {
     const view = editorViewRef.current;
@@ -36,45 +85,44 @@ function App() {
     }
   };
 
-  const importSource = (text: string) => {
-    const view = editorViewRef.current;
-
-    if (view) {
-      view.dispatch({
-        changes: { from: 0, to: view.state.doc.length, insert: text },
-        selection: { anchor: 0 },
-        scrollIntoView: true,
-      });
-    }
-  };
-
   return (
     <div data-theme={mode} className="flex h-screen flex-col bg-background">
       <Navbar
         onPreviewToggle={() => setShowPreview((prev) => !prev)}
         onFormat={formatDocumentHandler}
-        onImport={importSource}
         source={editorText}
+        previewOpen={showPreview}
+        midi={midi}
+        svg={svgPages?.[page] ?? null}
+        page={page}
       />
 
       <div className="relative flex min-h-0 flex-1">
-        <div className="min-w-0 flex-1">
-          <CodeEditor
-            initialText={defaultText}
-            mode={mode}
-            isMobile={isMobile}
-            viewRef={editorViewRef}
-            onTextChange={setEditorText}
-            onDiagnostics={setDiagnostics}
-          />
+        <div className="flex min-w-0 flex-1 flex-col">
+          <div className="min-h-0 flex-1">
+            <CodeEditor
+              initialText={defaultText}
+              mode={mode}
+              isMobile={isMobile}
+              viewRef={editorViewRef}
+              onTextChange={setEditorText}
+              onDiagnostics={setDiagnostics}
+              onCursorChange={setCursor}
+            />
+          </div>
+
+          <StatusBar cursor={cursor} diagnostics={diagnostics} />
         </div>
 
         {showPreview && (
           <Preview
-            editorText={editorText}
             errors={diagnostics.errors}
             diagnosticsReady={diagnostics.ready}
             wasmLoaded={wasmLoaded}
+            svgPages={svgPages}
+            midi={midi}
+            page={page}
+            onPageChange={setCurrentPage}
           />
         )}
       </div>

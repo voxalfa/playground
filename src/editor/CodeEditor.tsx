@@ -1,10 +1,38 @@
-import { basicSetup } from "codemirror";
-import { lintGutter } from "@codemirror/lint";
+import {
+  autocompletion,
+  closeBrackets,
+  closeBracketsKeymap,
+  completionKeymap,
+} from "@codemirror/autocomplete";
+import { defaultKeymap, history, historyKeymap } from "@codemirror/commands";
+import {
+  bracketMatching,
+  defaultHighlightStyle,
+  foldGutter,
+  foldKeymap,
+  indentOnInput,
+  syntaxHighlighting,
+} from "@codemirror/language";
+import { lintGutter, lintKeymap } from "@codemirror/lint";
 import { LSPClient, LSPPlugin } from "@codemirror/lsp-client";
+import { highlightSelectionMatches } from "@codemirror/search";
 import { Compartment, EditorState } from "@codemirror/state";
-import { EditorView, ViewUpdate } from "@codemirror/view";
+import {
+  EditorView,
+  ViewUpdate,
+  crosshairCursor,
+  drawSelection,
+  dropCursor,
+  highlightActiveLine,
+  highlightActiveLineGutter,
+  highlightSpecialChars,
+  keymap,
+  lineNumbers,
+  rectangularSelection,
+} from "@codemirror/view";
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { createEditorTheme, type ThemeMode } from "./theme";
+import { getCursorPosition, type CursorPosition } from "./cursor";
 import {
   diagnosticsField,
   toPreviewDiagnostics,
@@ -18,8 +46,35 @@ import {
   FILE_URI,
   LANGUAGE_ID,
 } from "./lsp";
-import { customKeymaps } from "./keymap";
 import { LoaderCircle, CircleX } from "lucide-react";
+
+const editorSetup = [
+  lineNumbers(),
+  highlightActiveLineGutter(),
+  highlightSpecialChars(),
+  history(),
+  foldGutter(),
+  drawSelection(),
+  dropCursor(),
+  EditorState.allowMultipleSelections.of(true),
+  indentOnInput(),
+  syntaxHighlighting(defaultHighlightStyle, { fallback: true }),
+  bracketMatching(),
+  closeBrackets(),
+  autocompletion(),
+  rectangularSelection(),
+  crosshairCursor(),
+  highlightActiveLine(),
+  highlightSelectionMatches(),
+  keymap.of([
+    ...closeBracketsKeymap,
+    ...defaultKeymap,
+    ...historyKeymap,
+    ...foldKeymap,
+    ...completionKeymap,
+    ...lintKeymap,
+  ]),
+];
 
 const themeCompartment = new Compartment();
 const fontSizeCompartment = new Compartment();
@@ -34,6 +89,7 @@ interface CodeEditorProps {
   viewRef: RefObject<EditorView | null>;
   onTextChange: (text: string) => void;
   onDiagnostics: (diagnostics: PreviewDiagnostics) => void;
+  onCursorChange: (cursor: CursorPosition) => void;
 }
 
 type LoadingStatus =
@@ -48,6 +104,7 @@ function CodeEditor(props: CodeEditorProps) {
   const callbacksRef = useRef({
     onTextChange: props.onTextChange,
     onDiagnostics: props.onDiagnostics,
+    onCursorChange: props.onCursorChange,
   });
 
   const initialPropsRef = useRef({
@@ -62,6 +119,10 @@ function CodeEditor(props: CodeEditorProps) {
       LSPPlugin.get(update.view)?.client.sync();
     }
 
+    if (update.selectionSet || update.docChanged) {
+      callbacksRef.current.onCursorChange(getCursorPosition(update.state));
+    }
+
     if (
       update.startState.field(diagnosticsField) !==
       update.state.field(diagnosticsField)
@@ -74,8 +135,9 @@ function CodeEditor(props: CodeEditorProps) {
     callbacksRef.current = {
       onTextChange: props.onTextChange,
       onDiagnostics: props.onDiagnostics,
+      onCursorChange: props.onCursorChange,
     };
-  }, [props.onTextChange, props.onDiagnostics]);
+  }, [props.onTextChange, props.onDiagnostics, props.onCursorChange]);
 
   useEffect(() => {
     const parent = containerRef.current;
@@ -114,8 +176,7 @@ function CodeEditor(props: CodeEditorProps) {
         state: EditorState.create({
           doc: initialText,
           extensions: [
-            customKeymaps,
-            basicSetup,
+            editorSetup,
             voxalfaLanguage,
             linkExtension,
             lintGutter(),

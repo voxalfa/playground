@@ -2,16 +2,19 @@ import { HighlightStyle, syntaxHighlighting } from "@codemirror/language";
 import type { Extension } from "@codemirror/state";
 import { EditorView } from "@codemirror/view";
 import { tags } from "@lezer/highlight";
+import { CircleX, type LucideIcon, TriangleAlert } from "lucide-react";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 
 export type ThemeMode = "light" | "dark";
 
 const palettes = {
   light: {
-    background: "#e1e1db",
-    surface: "#d8d8d2",
-    border: "#c1c1bb",
-    foreground: "#262625",
-    muted: "#6e6b5e",
+    background: "#fbfbfa",
+    surface: "#f4f4f2",
+    border: "#e4e4e1",
+    foreground: "#1d1d1b",
+    muted: "#74746f",
     accent: "#8c391f",
     string: "#2b79a2",
   },
@@ -33,6 +36,14 @@ function opacity(color: string, value: number): string {
   return `${color}${alpha}`;
 }
 
+function markerIcon(Icon: LucideIcon, color: string): string {
+  const markup = renderToStaticMarkup(
+    createElement(Icon, { color, size: 24, strokeWidth: 2 }),
+  );
+
+  return `url('data:image/svg+xml,${encodeURIComponent(markup)}')`;
+}
+
 function createHighlightStyle(mode: ThemeMode): HighlightStyle {
   const palette = palettes[mode];
 
@@ -51,6 +62,8 @@ function createHighlightStyle(mode: ThemeMode): HighlightStyle {
 
 function createEditorTheme(mode: ThemeMode): Extension {
   const palette = palettes[mode];
+  const errorMarker = markerIcon(CircleX, palette.accent);
+  const warningMarker = markerIcon(TriangleAlert, "#d9a441");
 
   return [
     EditorView.theme(
@@ -78,6 +91,10 @@ function createEditorTheme(mode: ThemeMode): Extension {
         ".cm-gutters": {
           backgroundColor: palette.background,
           color: palette.muted,
+        },
+        ".cm-gutters.cm-gutters-before, .cm-gutters.cm-gutters-after": {
+          borderRightWidth: "0px",
+          borderLeftWidth: "0px",
         },
         ".cm-activeLineGutter": {
           backgroundColor: palette.surface,
@@ -118,6 +135,12 @@ function createEditorTheme(mode: ThemeMode): Extension {
         },
         ".cm-completionDetail": {
           color: palette.muted,
+        },
+        ".cm-lint-marker-error": {
+          content: errorMarker,
+        },
+        ".cm-lint-marker-warning": {
+          content: warningMarker,
         },
         ".cm-diagnostic-error": {
           borderLeftColor: palette.accent,
