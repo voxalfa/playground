@@ -1,35 +1,21 @@
 # Playground
 
-**[Try it now →](https://voxalfa.github.io/playground/)**
+**[Try it now](https://voxalfa.github.io/playground/)**
 
-The Voxalfa playground is built on top of the [CodeMirror](https://codemirror.net/) editor. It integrates the official LSP through WebAssembly workers via [@codemirror/lsp-client](https://github.com/codemirror/lsp-client), so it has almost every feature the native LSP provides.
+A basic web playground for editing Voxalfa source files. It is powered by [CodeMirror](https://codemirror.net/) and a Web Assembly port of the language server using web workers.
 
 <br/>
 
 <div align="center">
-    <img width="700" alt="Screenshot" src="https://github.com/user-attachments/assets/8ea88318-afe2-445e-bb89-00bd0f4df14e" />
+<img width="700" alt="Screenshot From 2026-12-21 17-38-11" src="https://github.com/user-attachments/assets/e13a10e8-548c-4308-ae64-79bd686d24cd" />
 </div>
 
 ## Features
 
-- Full LSP support (diagnostics, completion, hover, formatting, rename, definitions, references, signature help, ...) running locally in the browser
-- Syntax highlighting powered by CodeMirror
+- Full LSP support
 - Live score preview
+- Basic audio playback
 - MIDI and SVG export
-- Everything runs client-side via WebAssembly
-
-## Limitations
-
-- Custom fonts and PDFs are not supported in the playground.
-
-## Development
-
-```bash
-npm run submodule:init
-npm run build:wasm
-npm install
-npm run dev
-```
 
 ## License
 
