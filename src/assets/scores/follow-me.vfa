@@ -12,8 +12,8 @@
 
 [$] key={G} | time={4,4} | tempo={70} | voices={S,A}
 
-;; @system pulse-padding={10}
 ;; @header margin-bottom={20}
+;; @system pulse-padding={10} | layout="classic"
 ;; @style name="note-text" | font-size={16}
 ;; @style name="lyrics-text" | font-size={14} | color="#333333"
 
