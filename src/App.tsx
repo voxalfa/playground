@@ -86,7 +86,10 @@ function App() {
   };
 
   return (
-    <div data-theme={mode} className="flex h-screen flex-col bg-background">
+    <div
+      data-theme={mode}
+      className="flex h-dvh flex-col overflow-hidden bg-background"
+    >
       <Navbar
         onPreviewToggle={() => setShowPreview((prev) => !prev)}
         onFormat={formatDocumentHandler}
