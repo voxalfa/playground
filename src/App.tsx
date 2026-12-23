@@ -45,22 +45,37 @@ function App() {
     }
 
     let cancelled = false;
+    let midiTimeout: number | null = null;
 
     const timeout = window.setTimeout(async () => {
       try {
-        const [pages, nextMidi] = await Promise.all([
-          renderSVG(editorText),
-          createMIDI(editorText),
-        ]);
+        const pages = await renderSVG(editorText);
 
         if (cancelled) {
           return;
         }
 
         setSvgPages(pages.map(sanitizeSvg));
-        setMidi(nextMidi);
-      } catch (_error) {
-        // Delegate error reporting to LSP
+        setMidi(null);
+
+        midiTimeout = window.setTimeout(async () => {
+          if (cancelled) {
+            return;
+          }
+
+          try {
+            const nextMidi = await createMIDI(editorText);
+
+            if (!cancelled) {
+              setMidi(nextMidi);
+            }
+          } catch {
+            if (!cancelled) {
+              setMidi(null);
+            }
+          }
+        }, 350);
+      } catch {
         if (!cancelled) {
           setSvgPages([]);
           setMidi(null);
@@ -71,6 +86,10 @@ function App() {
     return () => {
       cancelled = true;
       window.clearTimeout(timeout);
+
+      if (midiTimeout !== null) {
+        window.clearTimeout(midiTimeout);
+      }
     };
   }, [editorText, wasmLoaded, diagnostics.ready, diagnostics.errors.length]);
 
