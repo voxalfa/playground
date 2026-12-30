@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { formatDocument } from "@codemirror/lsp-client";
 import type { EditorView } from "@codemirror/view";
 import init, { createMIDI, renderSVG } from "voxalfa-lib";
-import defaultText from "./assets/scores/follow-me.vfa?raw";
+import defaultText from "./assets/scores/sample.vfa?raw";
 import { Navbar } from "./components/Navbar";
 import Preview from "./components/Preview";
 import { StatusBar } from "./components/StatusBar";

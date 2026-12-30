@@ -1,0 +1,70 @@
+[#] title="Labor's Strong and Merry Children"
+[#] author="From \"Standard Course\""
+[#] description="Sample song"
+[#] language="en"
+[#] verses={2}
+[#] tags="sample"
+
+[$] key={F} | time={4,4} | tempo={100} | voices={S}
+
+;; @system layout="classic"
+;; @style name="title-text" | margin-bottom={10}
+;; @style name="lyrics-text" | font-size={11.5}
+
+---
+
+[S] |d        :m        !s        :s        ||
+
+[1] La_       bor's     strong    and       @@
+[2] No        de_       spond_    ing,      @@
+
+--
+
+[S] |l        :s        !f        :m        ||
+
+[1] mer_      ry        chil_     dren,     @@
+[2] no        re_       pin_      ing,      @@
+
+--
+
+[S] |f        :m        !r        :d        ||
+
+[1] Com_      rades     of        the       @@
+[2] Leis_     ure       must      by        @@
+
+--
+
+[S] |t-1      :d        !r        :         ||
+
+[1] ris_      ing       sun,      ~         @@
+[2] toil      be       bought&scl ~         @@
+
+--
+
+[S] |s        :-   .s   !f        :-   .f   ||
+
+[1] Let@2          us   sing@2         a    @@
+[2] Nev@2_         er   yet@2          was  @@
+
+--
+
+[S] |m        :-   .m   !r        :r        ||
+
+[1] song@2         to   geth_     er,       @@
+[2] good@2         accomplished,@3          @@
+
+--
+
+[S] |d        :s-1      !l-1      :t-1      ||
+
+[1] Now       our       toil      is        @@
+[2] With_     out       hand      and       @@
+
+--
+
+[$] jump={DC}
+
+[S] |d        :-        !-        :         ||
+
+[1] done.@4
+[2] thought.@4
