@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import * as Slider from "@radix-ui/react-slider";
-import type { PreviewDiagnostic } from "../editor/diagnostics";
+import type { PreviewError } from "@voxalfa/codemirror";
 import { usePlayback } from "../hooks/usePlayback";
 import { PreviewErrorView } from "./PreviewErrorView";
 
@@ -23,7 +23,7 @@ function formatTime(seconds: number) {
 }
 
 function Preview(props: {
-  errors: PreviewDiagnostic[];
+  errors: PreviewError[];
   diagnosticsReady: boolean;
   wasmLoaded: boolean;
   svgPages: string[] | null;

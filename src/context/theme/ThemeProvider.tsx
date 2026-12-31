@@ -5,7 +5,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import type { ThemeMode } from "../../editor/theme";
+import type { ThemeMode } from "@voxalfa/codemirror";
 import { ThemeContext } from ".";
 
 const THEME_STORAGE_KEY = "voxalfa-theme";

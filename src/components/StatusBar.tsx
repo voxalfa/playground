@@ -1,6 +1,5 @@
 import { CircleCheck, CircleX, TriangleAlert } from "lucide-react";
-import type { CursorPosition } from "../editor/cursor";
-import type { PreviewDiagnostics } from "../editor/diagnostics";
+import type { CursorPosition, PreviewDiagnostics } from "@voxalfa/codemirror";
 
 function StatusBar(props: {
   cursor: CursorPosition;
@@ -14,6 +13,7 @@ function StatusBar(props: {
         <span className="shrink-0 tabular-nums">
           Ln {props.cursor.line}, Col {props.cursor.column}
         </span>
+
       </div>
 
       <div className="flex shrink-0 items-center gap-3 tabular-nums">

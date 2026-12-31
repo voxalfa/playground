@@ -31,21 +31,24 @@ import {
   rectangularSelection,
 } from "@codemirror/view";
 import { useEffect, useRef, useState, type RefObject } from "react";
-import { createEditorTheme, type ThemeMode } from "./theme";
-import { getCursorPosition, type CursorPosition } from "./cursor";
 import {
-  diagnosticsField,
-  toPreviewDiagnostics,
-  type PreviewDiagnostics,
-} from "./diagnostics";
-import { voxalfaLanguage } from "./language";
-import { linkExtension } from "./links";
-import {
+  createEditorTheme,
   createLspClient,
+  type CursorPosition,
+  diagnosticsField,
+  getCursorPosition,
+  LANGUAGE_ID,
+  linkExtension,
+  type PreviewDiagnostics,
+  type ThemeMode,
+  toPreviewDiagnostics,
+  voxalfaLanguage,
+} from "@voxalfa/codemirror";
+import {
   createWorkerTransport,
   FILE_URI,
-  LANGUAGE_ID,
-} from "./lsp";
+  WORKSPACE_URI,
+} from "../editor/lsp";
 import { LoaderCircle, CircleX } from "lucide-react";
 
 const editorSetup = [
@@ -158,7 +161,7 @@ function CodeEditor(props: CodeEditorProps) {
 
       if (cancelled) return;
 
-      client = createLspClient();
+      client = createLspClient(WORKSPACE_URI);
       client.connect(workerTransport.transport);
 
       try {

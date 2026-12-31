@@ -1,9 +1,9 @@
 import { TriangleAlert } from "lucide-react";
-import type { PreviewDiagnostic } from "../editor/diagnostics";
+import type { PreviewError } from "@voxalfa/codemirror";
 
 interface PreviewErrorViewProps {
   title: string;
-  errors: PreviewDiagnostic[];
+  errors: PreviewError[];
 }
 
 function PreviewErrorView({ title, errors }: PreviewErrorViewProps) {

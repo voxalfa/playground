@@ -25,6 +25,7 @@
     "@radix-ui/react-tooltip": "^1.4.1",
     "@tailwindcss/vite": "^4.3.5",
     "@tonejs/midi": "^2.0.28",
+    "@voxalfa/codemirror": "git+https://github.com/voxalfa/codemirror.git",
     "codemirror": "^6.0.2",
     "lucide-react": "^1.72.0",
     "react": "^19.3.1",

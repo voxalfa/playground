@@ -6,4 +6,7 @@ import tailwind from "@tailwindcss/vite";
 export default defineConfig({
   base: process.env.BASE_PATH ?? "/",
   plugins: [react(), tailwind()],
+  resolve: {
+    preserveSymlinks: true,
+  },
 });

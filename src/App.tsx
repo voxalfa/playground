@@ -7,9 +7,8 @@ import { Navbar } from "./components/Navbar";
 import Preview from "./components/Preview";
 import { StatusBar } from "./components/StatusBar";
 import { useTheme } from "./context/theme";
-import { CodeEditor } from "./editor/CodeEditor";
-import type { CursorPosition } from "./editor/cursor";
-import type { PreviewDiagnostics } from "./editor/diagnostics";
+import { CodeEditor } from "./components/CodeEditor";
+import type { CursorPosition, PreviewDiagnostics } from "@voxalfa/codemirror";
 import { useMediaQuery } from "./hooks/useMediaQuery";
 
 function sanitizeSvg(svg: string): string {

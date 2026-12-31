@@ -1,17 +1,8 @@
-import {
-  LSPClient,
-  hoverTooltips,
-  serverCompletionSource,
-  serverDiagnostics,
-  signatureHelp,
-  type Transport,
-} from "@codemirror/lsp-client";
-import { EditorState } from "@codemirror/state";
+import type { Transport } from "@codemirror/lsp-client";
 import LspWorker from "../workers/lsp?worker";
-import { captureDiagnostics } from "./diagnostics";
 
 const FILE_URI = "file:///workspace/score.vfa";
-const LANGUAGE_ID = "voxalfa";
+const WORKSPACE_URI = "file:///workspace";
 
 interface WorkerTransport {
   transport: Transport;
@@ -68,28 +59,9 @@ async function createWorkerTransport(): Promise<WorkerTransport> {
   };
 }
 
-function createLspClient(): LSPClient {
-  return new LSPClient({
-    rootUri: "file:///workspace",
-    timeout: 5000,
-    notificationHandlers: {
-      "textDocument/publishDiagnostics": captureDiagnostics,
-    },
-    extensions: [
-      hoverTooltips(),
-      signatureHelp(),
-      EditorState.languageData.of(() => [
-        { autocomplete: serverCompletionSource },
-      ]),
-      serverDiagnostics(),
-    ],
-  });
-}
-
 export {
-  createLspClient,
   createWorkerTransport,
   FILE_URI,
-  LANGUAGE_ID,
+  WORKSPACE_URI,
   type WorkerTransport,
 };

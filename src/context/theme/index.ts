@@ -1,5 +1,5 @@
 import { createContext, useContext } from "react";
-import type { ThemeMode } from "../../editor/theme";
+import type { ThemeMode } from "@voxalfa/codemirror";
 
 interface ThemeContextValue {
   mode: ThemeMode;
